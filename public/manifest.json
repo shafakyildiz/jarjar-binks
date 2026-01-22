@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "German Flashcards Jar",
+  "version": "0.1.0",
+  "description": "Random German word flashcards. Like a card? Throw it into your jar.",
+  "action": {
+    "default_title": "German Flashcards",
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html",
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": ["storage"]
+}
+
