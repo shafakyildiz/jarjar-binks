@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import type { WordCard } from "../shared/types";
 import { WORDS } from "../shared/words";
 import { randomIndex } from "../shared/random";
@@ -15,30 +15,26 @@ function openJarPage() {
 
 export function Popup() {
   const [showMeaning, setShowMeaning] = useState(false);
-  const [lastIdx, setLastIdx] = useState<number | undefined>(undefined);
+  const [currentIdx, setCurrentIdx] = useState<number>(() => randomIndex(WORDS.length));
   const [toast, setToast] = useState<string>("");
   const [jarCount, setJarCount] = useState<number>(0);
 
   const current: WordCard = useMemo(() => {
-    const idx = randomIndex(WORDS.length, lastIdx);
-    // NOTE: useMemo runs during render; lastIdx update is handled by Next button.
-    return WORDS[idx]!;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [lastIdx]);
+    return WORDS[currentIdx]!;
+  }, [currentIdx]);
 
   async function refreshJarCount() {
     const jar = await getJar();
     setJarCount(jar.length);
   }
 
-  React.useEffect(() => {
+  useEffect(() => {
     refreshJarCount();
   }, []);
 
   function nextCard() {
     setShowMeaning(false);
-    const idx = WORDS.findIndex((w) => w.id === current.id);
-    setLastIdx(idx);
+    setCurrentIdx((prev) => randomIndex(WORDS.length, prev));
     setToast("");
   }
 
